@@ -1,0 +1,26 @@
+.template-selector {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    justify-items: center;
+  }
+  
+  .template-image {
+    width: 150px;
+    height: 100px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease-in-out, border 0.2s ease-in-out;
+  }
+  
+  .template-image:hover {
+    transform: scale(1.05);
+    border: 2px solid #3498db;
+  }
+  

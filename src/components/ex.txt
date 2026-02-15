@@ -1,0 +1,284 @@
+     {preview && imageURL && (
+  <div className="preview-container">
+    <div className="preview">
+      <h1>Preview</h1>
+      <button onClick={() => handleShowPreview(false)}>✖</button>
+      <div className="preview-image">
+        <img src={imageURL} alt="Final Sketch Preview" />
+        
+      </div>
+      <div className="preview-buttons">
+        <button className="cancel" onClick={() => handleShowPreview(false)}>Cancel</button>
+      </div>
+    </div>
+  </div>
+)}
+
+   <button onClick={() => setIsPreviewOpen(true)} className="open-preview-button">
+        Open Preview
+      </button>
+
+
+      
+
+{/* <div className="postcard">
+        ref={canvasRef}
+        <textarea
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  className="postcard-textarea"
+                  placeholder="Write something..."
+                  style={{ fontFamily: font, color: fontColor }}
+                />
+        </div> */}
+        const handleShowPreview = async (show) => {
+    if (!show) {
+      setPreview(false);
+      return;
+    }
+  
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      console.error("Canvas reference is not available.");
+      return;
+    }
+  
+    try {
+      // Export the user's sketch as a transparent PNG
+      const sketchDataURL = await canvas.exportImage("png");
+  
+      const sketchImage = new Image();
+      sketchImage.crossOrigin = "anonymous";
+      sketchImage.src = sketchDataURL;
+  
+      sketchImage.onload = () => {
+        const mergedCanvas = document.createElement("canvas");
+        const ctx = mergedCanvas.getContext("2d");
+  
+        const width = 500; // Template full size
+        const height = 500;
+        mergedCanvas.width = width;
+        mergedCanvas.height = height;
+  
+        const bgImage = new Image();
+        bgImage.crossOrigin = "anonymous";
+        bgImage.src = image; // Background template image
+  
+        bgImage.onload = () => {
+          // Draw background image (template)
+          ctx.drawImage(bgImage, 0, 0, width, height);
+  
+          // Set sketch position (100x100 at top-left corner)
+          const sketchSize = 100;
+          const sketchX = 50;
+          const sketchY = 50;
+          ctx.drawImage(sketchImage, sketchX, sketchY, sketchSize, sketchSize);
+  
+         // 📌 Add Postcard Background Image (150x150 at top-right)
+         const postcardSize = 150;
+         const postcardX = width - postcardSize - 50; // Position near top-right
+         const postcardY = 50;
+ 
+         const postcardImage = new Image();
+         postcardImage.crossOrigin = "anonymous";
+         postcardImage.src =
+           "https://img.freepik.com/premium-photo/vintage-card-with-blank-space-write_100488-916.jpg?w=996"; // Your postcard background
+ 
+         postcardImage.onload = () => {
+           ctx.drawImage(postcardImage, postcardX, postcardY, postcardSize, postcardSize);
+ 
+           // ✍️ Add Postcard Text Overlay
+           ctx.font = `12px ${font}`;
+           ctx.fillStyle = fontColor;
+           ctx.textAlign = "center";
+           ctx.fillText(
+             text,
+             postcardX + postcardSize / 2,
+             postcardY + postcardSize / 2
+           );
+ 
+           const finalImage = mergedCanvas.toDataURL("image/png");
+           setImageURL(finalImage);
+           setPreview(true);
+         };
+       };
+     };
+   } catch (error) {
+     console.error("Error exporting canvas:", error);
+   }
+ };
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    return (
+    <>
+      <div>
+        {templates.map((tem, index) => (
+          <img
+            src={tem}
+            alt={`Template ${index + 1}`}
+            key={index}
+            className="template-image"
+            onClick={() => handleTemplateClick(tem)}
+          />
+        ))}
+      </div>
+      <br />
+      <div className="flip-container">
+        <div className={`flip-card ${isFlipped ? 'flipped' : ''}`}>
+          <div className="flip-card-front">
+            <div className="d-flex flex-column gap-2 p-2 canvas-container">
+              <ReactSketchCanvas 
+                ref={canvasRef} 
+                strokeColor={strokeColor} 
+                backgroundImage={backgroundImage} 
+              />
+              <div className="d-flex gap-2 align-items-center ">
+                <label htmlFor="backgroundImage" className="custom-file-upload">
+                  Upload
+                </label>
+                <input
+                  type="file" accept="image/*"
+                  className="form-control"
+                  id="backgroundImage"
+                  onChange={handleBackgroundImageChange}
+                />
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  disabled={!eraseMode}
+                  onClick={handlePenClick}
+                >
+                  Pen
+                </button>
+                <input
+                  type="color"
+                  value={strokeColor}
+                  onChange={handleStrokeColorChange}
+                />        
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  disabled={eraseMode}
+                  onClick={handleEraserClick}
+                >
+                  Eraser
+                </button>
+                <div className="vr" />
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  onClick={handleUndoClick}
+                >
+                  Undo
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  onClick={handleRedoClick}
+                >
+                  Redo
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  onClick={handleClearClick}
+                >
+                  Clear
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  onClick={handleResetClick}
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  onClick={handleFlipClick}
+                >
+                  Flip
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="flip-card-back">
+            <div className="postcard-container">
+              <div className="postcard">
+                <textarea
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  className="postcard-textarea"
+                  placeholder="Write something..."
+                  style={{ fontFamily: font, color: fontColor }}
+                />
+              </div>
+              <br />
+              <select value={font} onChange={(e) => setFont(e.target.value)} className="form-control">
+                {fonts.map((item) => (
+                  <option value={item.family} key={item.family} style={{ fontFamily: item.family }}>
+                    {item.family}
+                  </option>
+                ))}
+              </select>
+              <input type="color" value={fontColor} onChange={(e) => setFontColor(e.target.value)} className="form-control" />
+              <button type="button" className="btn btn-sm btn-outline-primary" onClick={handleFlipClick}>
+                Flip
+              </button>
+              <button onClick={() => setIsPreviewOpen(true)} className="open-preview-button">
+        Open Preview
+      </button>
+            </div>
+          </div>
+        </div>
+        
+
+        {preview && imageURL && (
+  <div className="preview-container">
+    <div className="preview">
+      <h1>Preview</h1>
+      <button onClick={() => handleShowPreview(false)}>✖</button>
+      <div className="preview-image">
+        <img src={imageURL} alt="Final Sketch Preview" />
+        
+      </div>
+      <div className="preview-buttons">
+        <button className="cancel" onClick={() => handleShowPreview(false)}>Cancel</button>
+      </div>
+    </div>
+  </div>
+)}
+
+
+
+
+
+{/* <div className="postcard">
+        ref={canvasRef}
+        <textarea
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  className="postcard-textarea"
+                  placeholder="Write something..."
+                  style={{ fontFamily: font, color: fontColor }}
+                />
+        </div> */}
+
+
+
+      </div>
+    </>
+  );
+};

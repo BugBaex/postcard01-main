@@ -1,0 +1,89 @@
+/* Coolors Exported Palette - https://coolors.co/e7987e-e69375-e68d6c-e58863-e4825a-e47d51-e37849-e27240-e26d37-e1672e */
+
+/* CSS HEX */
+*{
+--atomic-tangerine: #E7987Eff;
+--atomic-tangerine-2: #E69375ff;
+--coral: #E68D6Cff;
+--burnt-sienna: #E58863ff;
+--burnt-sienna-2: #E4825Aff;
+--burnt-sienna-3: #E47D51ff;
+--burnt-sienna-4: #E37849ff;
+--burnt-sienna-5: #E27240ff;
+--flame: #E26D37ff;
+--flame-2: #E1672Eff;
+--flame-3: #E06225ff;
+--flame-4: #E05C1Cff;
+--flame-5: #DF5713ff;
+
+/* CSS HSL */
+--atomic-tangerine: hsla(15, 69%, 70%, 1);
+--atomic-tangerine-2: hsla(16, 69%, 68%, 1);
+--coral: hsla(16, 71%, 66%, 1);
+--burnt-sienna: hsla(17, 71%, 64%, 1);
+--burnt-sienna-2: hsla(17, 72%, 62%, 1);
+--burnt-sienna-3: hsla(18, 73%, 61%, 1);
+--burnt-sienna-4: hsla(18, 73%, 59%, 1);
+--burnt-sienna-5: hsla(19, 74%, 57%, 1);
+--flame: hsla(19, 75%, 55%, 1);
+--flame-2: hsla(19, 75%, 53%, 1);
+--flame-3: hsla(20, 75%, 51%, 1);
+--flame-4: hsla(20, 78%, 49%, 1);
+--flame-5: hsla(20, 84%, 47%, 1);
+
+/* SCSS HEX */
+$atomic-tangerine: #E7987Eff;
+$atomic-tangerine-2: #E69375ff;
+$coral: #E68D6Cff;
+$burnt-sienna: #E58863ff;
+$burnt-sienna-2: #E4825Aff;
+$burnt-sienna-3: #E47D51ff;
+$burnt-sienna-4: #E37849ff;
+$burnt-sienna-5: #E27240ff;
+$flame: #E26D37ff;
+$flame-2: #E1672Eff;
+$flame-3: #E06225ff;
+$flame-4: #E05C1Cff;
+$flame-5: #DF5713ff;
+
+/* SCSS HSL */
+$atomic-tangerine: hsla(15, 69%, 70%, 1);
+$atomic-tangerine-2: hsla(16, 69%, 68%, 1);
+$coral: hsla(16, 71%, 66%, 1);
+$burnt-sienna: hsla(17, 71%, 64%, 1);
+$burnt-sienna-2: hsla(17, 72%, 62%, 1);
+$burnt-sienna-3: hsla(18, 73%, 61%, 1);
+$burnt-sienna-4: hsla(18, 73%, 59%, 1);
+$burnt-sienna-5: hsla(19, 74%, 57%, 1);
+$flame: hsla(19, 75%, 55%, 1);
+$flame-2: hsla(19, 75%, 53%, 1);
+$flame-3: hsla(20, 75%, 51%, 1);
+$flame-4: hsla(20, 78%, 49%, 1);
+$flame-5: hsla(20, 84%, 47%, 1);
+
+/* SCSS RGB */
+$atomic-tangerine: rgba(231, 152, 126, 1);
+$atomic-tangerine-2: rgba(230, 147, 117, 1);
+$coral: rgba(230, 141, 108, 1);
+$burnt-sienna: rgba(229, 136, 99, 1);
+$burnt-sienna-2: rgba(228, 130, 90, 1);
+$burnt-sienna-3: rgba(228, 125, 81, 1);
+$burnt-sienna-4: rgba(227, 120, 73, 1);
+$burnt-sienna-5: rgba(226, 114, 64, 1);
+$flame: rgba(226, 109, 55, 1);
+$flame-2: rgba(225, 103, 46, 1);
+$flame-3: rgba(224, 98, 37, 1);
+$flame-4: rgba(224, 92, 28, 1);
+$flame-5: rgba(223, 87, 19, 1);
+
+/* SCSS Gradient */
+$gradient-top: linear-gradient(0deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-right: linear-gradient(90deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-bottom: linear-gradient(180deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-left: linear-gradient(270deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-top-right: linear-gradient(45deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-bottom-right: linear-gradient(135deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-top-left: linear-gradient(225deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-bottom-left: linear-gradient(315deg, #E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+$gradient-radial: radial-gradient(#E7987Eff, #E69375ff, #E68D6Cff, #E58863ff, #E4825Aff, #E47D51ff, #E37849ff, #E27240ff, #E26D37ff, #E1672Eff, #E06225ff, #E05C1Cff, #DF5713ff);
+}

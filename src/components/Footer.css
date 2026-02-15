@@ -1,0 +1,26 @@
+/* Footer hover effects and animations */
+.footer-social-icon {
+  transition: all 0.3s ease;
+}
+
+.footer-social-icon:hover {
+  transform: translateY(-3px) scale(1.1);
+  color: #FFDDAB !important;
+  filter: drop-shadow(0 4px 8px rgba(255, 221, 171, 0.4));
+}
+
+/* Additional footer decorative elements */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer-animate {
+  animation: fadeIn 0.8s ease-out;
+}

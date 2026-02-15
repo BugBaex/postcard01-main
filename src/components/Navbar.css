@@ -1,0 +1,151 @@
+.vintage-header-strip {
+  background: linear-gradient(to right, #3d2817 0%, #654321 50%, #3d2817 100%);
+  padding: 8px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px dotted #8B6F47;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.vintage-stamp {
+  font-size: 20px;
+  color: #f4e8d8;
+  opacity: 0.7;
+  filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.vintage-text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #d4c4b4;
+  font-family: 'Courier New', Courier, monospace;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-vintage {
+  background: linear-gradient(135deg, #654321 0%, #8B6F47 100%);
+  color: #f4e8d8;
+  padding: 20px 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-bottom: 3px solid #8B6F47;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-vintage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M0 0h100v100H0z" fill="%23654321" fill-opacity=".05"/%3E%3Cpath d="M0 0L50 50M50 0L0 50M50 50L100 100M100 50L50 100" stroke="%23000" stroke-width=".5" stroke-opacity=".1"/%3E%3C/svg%3E');
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.navbar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-vintage {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.logo-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-icon {
+  font-size: 36px;
+  color: #f4e8d8;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+  animation: gentleBob 3s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.logo-text {
+  font-size: 32px;
+  font-weight: bold;
+  font-family: 'Georgia', serif;
+  color: #f4e8d8;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.logo-subtitle {
+  font-size: 14px;
+  font-style: italic;
+  color: #d4c4b4;
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.8px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  margin-left: 2px;
+}
+
+.navbar-tagline {
+  font-size: 14px;
+  font-style: italic;
+  color: #d4c4b4;
+  font-family: 'Courier New', Courier, monospace;
+  margin-left: 0;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .navbar-vintage {
+    padding: 15px 20px;
+  }
+  
+  .logo-text {
+    font-size: 24px;
+  }
+  
+  .logo-subtitle {
+    font-size: 12px;
+  }
+  
+  .logo-icon {
+    font-size: 28px;
+  }
+  
+  .navbar-tagline {
+    font-size: 12px;
+    margin-left: 0;
+  }
+  
+  .vintage-text {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  
+  .vintage-stamp {
+    font-size: 16px;
+  }
+}
+  
